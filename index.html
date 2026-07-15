@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caneyville, Kentucky | A Small Community with a Big Heart</title>
+    <style>
+        :root {
+            --purple-primary: #4a2574;
+            --purple-dark: #311452;
+            --purple-light: #f3effa;
+            --yellow-gold: #f2b800;
+            --yellow-dark: #c69600;
+            --text-dark: #2d2d2d;
+            --text-light: #ffffff;
+            --bg-light: #fafafa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--purple-dark);
+            border-bottom: 4px solid var(--yellow-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo-text {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-text span {
+            color: var(--yellow-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--yellow-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(49, 20, 82, 0.85), rgba(74, 37, 116, 0.9)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--text-light);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--yellow-gold);
+            margin-bottom: 2rem;
+        }
+
+        /* Resident Services Quick Link Box */
+        .online-services {
+            background-color: var(--text-light);
+            border-left: 6px solid var(--yellow-gold);
+            border-radius: 8px;
+            padding: 1.5rem;
+            max-width: 600px;
+            margin: -2rem auto 3rem auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .services-text h3 {
+            color: var(--purple-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .services-text p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .btn-pay {
+            background-color: var(--purple-primary);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-pay:hover {
+            background-color: var(--purple-dark);
+            border-color: var(--yellow-gold);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2.25rem; }
+            .online-services { margin-top: 1rem; width: 100%; }
+        }
+
+        /* Content Formatting */
+        main section {
+            margin-bottom: 3rem;
+            background: var(--text-light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--purple-dark);
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid var(--purple-light);
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            color: #444;
+        }
+
+        /* Sidebar & Features */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-card {
+            background-color: var(--text-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-card.accent {
+            background-color: var(--purple-dark);
+            color: var(--text-light);
+        }
+
+        .sidebar-card.accent h3 {
+            color: var(--yellow-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Skate Spot Feature Block */
+        .skate-spot-container {
+            text-align: center;
+            background: var(--purple-light);
+            border: 2px solid var(--purple-primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .skate-logo {
+            max-width: 180px;
+            height: auto;
+            margin: 0 auto 1rem auto;
+            display: block;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.15));
+        }
+
+        /* Stats Table */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stats-table th {
+            background-color: var(--purple-light);
+            color: var(--purple-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--purple-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 4px solid var(--yellow-gold);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            color: #bfaecf;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--yellow-gold);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-text">City of <span>Caneyville</span></a>
+            <nav>
+                <ul>
+                    <!-- Links match standard ky.gov municipal utility structures -->
+                    <li><a href="#history">History</a></li>
+                    <li><a href="#demographics">Demographics</a></li>
+                    <li><a href="#anabaptist">Christian Community</a></li>
+                    <li><a href="#athletics">Athletics</a></li>
+                    <li><a href="#skatespot">Skate Spot</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Caneyville, Kentucky</h1>
+            <p>“A small community with a big heart.”</p>
+        </div>
+    </div>
+
+    <!-- Official Utility Link Integration scraped from caneyville.ky.gov guidelines -->
+    <div class="online-services">
+        <div class="services-text">
+            <h3>Online Sewer Bill Payment</h3>
+            <p>Securely process your municipal sewer utility payment online via the Kentucky.gov portal.</p>
+        </div>
+        <a href="https://secure.kentucky.gov/formservices/Caneyville/SewerPayments" target="_blank" class="btn-pay">Pay Sewer Bill Online</a>
+    </div>
+
+    <div class="container">
+        <main>
+            <section id="overview">
+                <p>Caneyville is a small home-rule class city located in western Grayson County, Kentucky. Situated approximately 15 miles southwest of Leitchfield, the county seat, Caneyville has long served as a rural gathering point for the surrounding farming communities. Despite its small size, the town has maintained a strong identity built around faith, family, agriculture, athletics, and civic pride.</p>
+            </section>
+
+            <section id="history">
+                <h2>Early Roots and Founding</h2>
+                <p>The origins of Caneyville trace back to the early nineteenth century as settlers moved into the region following the formation of Grayson County in 1810. The town developed near the forks of Caney Creek, a waterway named for the dense cane-covered bottoms that once characterized the area. The abundance of river cane became the defining geographic feature that gave the community its name.</p>
+                <p>By the early 1800s, the area had developed into a rural settlement serving nearby farmers and families. A post office was operating in Caneyville by 1837, establishing the community as an officially recognized local center for communication and commerce.</p>
+                <p>Caneyville received its original town charter and was formally established in 1840. The community continued to grow as a small agricultural crossroads, with general stores, churches, blacksmith shops, mills, and other services supporting the surrounding farms. The Kentucky General Assembly later formally incorporated Caneyville in 1880, giving the town official municipal status.</p>
+            </section>
+
+            <section id="agriculture">
+                <h2>Growth Through Agriculture and Community</h2>
+                <p>Throughout the nineteenth and early twentieth centuries, Caneyville’s economy was primarily agricultural. Families in the surrounding countryside produced tobacco, corn, livestock, hay, and other crops. The town served as a marketplace where farmers could trade goods, purchase supplies, and connect with neighbors.</p>
+                <p>Like many rural Kentucky communities, Caneyville was shaped heavily by churches, schools, and family networks. Community institutions became the backbone of daily life, providing not only religious and educational opportunities but also social gathering places.</p>
+                <p>The arrival of improved roads and transportation networks allowed residents greater access to nearby communities while still preserving Caneyville’s rural character. The construction of the Western Kentucky Parkway later provided improved regional connections, allowing residents to commute for employment and bringing easier access to larger markets.</p>
+            </section>
+
+            <section id="anabaptist">
+                <h2>Caneyville Christian Community</h2>
+                <p>One of the most distinctive developments in Caneyville’s modern history began in 2004 with the establishment of the Caneyville Christian Community.</p>
+                <p>The community was formed by families from conservative Anabaptist backgrounds, including individuals with Old Order Amish and Mennonite traditions. The group follows a plain lifestyle emphasizing simplicity, self-sufficiency, and separation from many aspects of modern technology.</p>
+                <p>Members traditionally avoid public electricity and gasoline-powered transportation, instead relying on horse-and-buggy travel and alternative power sources such as steam and propane systems.</p>
+                <p>The community has supported itself through various cottage industries, most notably the Pioneer Stove factory, which manufactures wood-burning cook stoves. At its peak, the settlement consisted of approximately 15 to 18 families and became a unique cultural feature of the Caneyville area.</p>
+            </section>
+
+            <section id="athletics">
+                <h2>Education and Basketball Legacy</h2>
+                <p>Education has always been central to Caneyville’s identity. One of the most celebrated chapters in local history came through the Caneyville High School boys’ basketball program.</p>
+                <p>Before school consolidation, Caneyville High School built a reputation as a competitive basketball program. The team reached the Kentucky State High School Basketball Tournament, commonly known as the Sweet Sixteen, in 1962 and 1968. Those achievements remain a source of pride for generations of residents.</p>
+                <p>Eventually, like many small Kentucky schools, Caneyville High School was consolidated as part of broader statewide school district changes, with students becoming part of larger consolidated systems.</p>
+            </section>
+
+            <section id="modern">
+                <h2>Modern Caneyville & Legacy</h2>
+                <p>Today, Caneyville continues to balance preservation of its small-town heritage with modern improvements. The city benefits from access to U.S. Route 62 and the Western Kentucky Parkway, providing connections to Leitchfield, Elizabethtown, Bowling Green, and other regional employment centers.</p>
+                <p>Recent community improvements have focused on quality of life, including investments in recreation and public spaces. The city has developed a new ballfield complex featuring updated playground equipment and a community walking trail, providing residents with gathering spaces for sports, exercise, and community events.</p>
+                <p>Caneyville’s history is not defined by population growth or industry, but by continuity. From its origins along Caney Creek’s cane-covered bottoms, through generations of farming families, school traditions, churches, and community institutions, the town has maintained the values that shaped it nearly two centuries ago.</p>
+            </section>
+        </main>
+
+        <aside>
+            <div id="skatespot" class="sidebar-card skate-spot-container">
+                <!-- Embedded the user provided Purple Flash logo -->
+                <img src="https://share.google/B8pIYWb3wiw3btdljP" alt="Purple Flash Skate Spot Logo" class="skate-logo">
+                <h3 style="color: var(--purple-dark); margin-bottom: 0.5rem; font-size: 1.35rem;">Purple Flash Skate Spot</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 0;">A nod to the community's legendary high school basketball heritage, the <strong>Purple Flash Skate Spot</strong> stands alongside the newly minted community ballfield complex and walking trail. It brings specialized local outdoor recreation straight to Caneyville's youth, fusing historic town spirit with modern civic progress.</p>
+            </div>
+
+            <div id="demographics" class="sidebar-card accent">
+                <h3>Population Profile</h3>
+                <p>Caneyville has historically remained a small, tight-knit municipality where families maintain deep, multi-generational roots.</p>
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th style="background: rgba(255,255,255,0.1); color: white;">Year</th>
+                            <th style="background: rgba(255,255,255,0.1); color: white;">Population</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1880 (Incorporation)</td>
+                            <td>~235</td>
+                        </tr>
+                        <tr>
+                            <td>1980 (Historical Peak)</td>
+                            <td>642</td>
+                        </tr>
+                        <tr>
+                            <td>2020 Census</td>
+                            <td>529</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Regional Connections</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 0;">Located right off the <strong>Western Kentucky Parkway</strong> and <strong>U.S. Route 62</strong>, providing effortless daily transit to Leitchfield, Beaver Dam, and Elizabethtown.</p>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 City of Caneyville, Kentucky. All rights reserved.Website by <mailto:>me@caseykeown.com</mailto:></p>
+        <p style="font-size: 0.8rem;">Official Public Records & Services portal maintained in alignment with municipal guidelines. External utility links point to securely verified <a href="https://caneyville.ky.gov" target="_blank" style="color: var(--yellow-gold);">ky.gov</a> infrastructure.</p>
+    </footer>
+
+</body>
+</html>
